@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="About"
+  description="Learn more about YourName — software engineer, writer, and builder."
+>
+  <div class="max-w-2xl mx-auto">
+    <h1 class="text-4xl font-bold tracking-tight text-slate-900 dark:text-white mb-6">
+      About Me
+    </h1>
+
+    <div class="flex items-start gap-6 mb-10">
+      <img
+        src="https://avatars.githubusercontent.com/u/1?v=4"
+        alt="YourName"
+        class="w-24 h-24 rounded-2xl object-cover"
+        loading="lazy"
+      />
+      <div>
+        <h2 class="text-xl font-semibold text-slate-900 dark:text-white">YourName</h2>
+        <p class="text-slate-500 dark:text-slate-400">Software Engineer · Writer · Builder</p>
+        <p class="text-slate-500 dark:text-slate-400 text-sm mt-1">📍 Your City, Country</p>
+      </div>
+    </div>
+
+    <div class="prose-custom">
+      <p>
+        Hi! I'm a software engineer with a passion for building well-crafted products and sharing
+        knowledge with the community. I've been writing code professionally for X years, working
+        across the full stack.
+      </p>
+      <p>
+        This blog is where I document things I learn — from deep technical dives to thoughts on
+        software engineering culture, career growth, and the occasional life lesson.
+      </p>
+      <h2>What I work with</h2>
+      <ul>
+        <li>TypeScript, React, Node.js</li>
+        <li>Astro, Next.js, Remix</li>
+        <li>PostgreSQL, Redis, Docker</li>
+        <li>AWS, Vercel, GitHub Actions</li>
+      </ul>
+      <h2>Get in touch</h2>
+      <p>
+        I'm always happy to connect. You can reach me via
+        <a href="https://twitter.com/yourusername">Twitter</a> or
+        <a href="mailto:you@example.com">email</a>.
+      </p>
+    </div>
+  </div>
+</BaseLayout>

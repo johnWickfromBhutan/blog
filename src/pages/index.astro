@@ -1,0 +1,90 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { formatDate } from '../utils/reading-time';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+---
+
+<BaseLayout title="Home" description="Software engineer, writer, and builder.">
+  <!-- Hero -->
+  <section class="py-16 sm:py-24">
+    <div class="max-w-2xl">
+      <div
+        class="mb-6 inline-flex items-center gap-2 px-4 py-2 bg-indigo-50 dark:bg-indigo-900/20 rounded-full text-sm text-indigo-700 dark:text-indigo-300 font-medium"
+      >
+        <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+        Available for opportunities
+      </div>
+      <h1
+        class="text-5xl sm:text-6xl font-bold tracking-tight text-slate-900 dark:text-white mb-6 leading-tight"
+      >
+        Hey, I'm <span class="text-indigo-600 dark:text-indigo-400">YourName</span> 👋
+      </h1>
+      <p class="text-xl text-slate-600 dark:text-slate-400 mb-8 leading-relaxed">
+        Software engineer passionate about building great products, writing clean code, and sharing
+        what I learn along the way.
+      </p>
+      <div class="flex flex-wrap gap-4">
+        <a
+          href="/blog"
+          class="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-medium rounded-lg transition-colors"
+        >
+          Read my blog
+        </a>
+        <a
+          href="/about"
+          class="px-6 py-3 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-medium rounded-lg hover:border-indigo-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+        >
+          About me
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recent Posts -->
+  {
+    posts.length > 0 && (
+      <section class="py-8">
+        <div class="flex items-center justify-between mb-8">
+          <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Recent Posts</h2>
+          <a
+            href="/blog"
+            class="text-sm text-indigo-600 dark:text-indigo-400 hover:underline font-medium"
+          >
+            View all &rarr;
+          </a>
+        </div>
+        <div class="grid gap-6">
+          {posts.map((post) => (
+            <article class="group p-6 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-700 transition-colors">
+              <div class="flex flex-wrap gap-2 mb-3">
+                {post.data.tags.slice(0, 3).map((tag) => (
+                  <span class="text-xs font-medium text-indigo-600 dark:text-indigo-400">
+                    #{tag}
+                  </span>
+                ))}
+              </div>
+              <a href={`/blog/${post.slug}`} class="block">
+                <h3 class="text-xl font-semibold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors mb-2">
+                  {post.data.title}
+                </h3>
+              </a>
+              <p class="text-slate-600 dark:text-slate-400 mb-4 line-clamp-2">
+                {post.data.description}
+              </p>
+              <time
+                class="text-sm text-slate-500 dark:text-slate-500"
+                datetime={post.data.pubDate.toISOString()}
+              >
+                {formatDate(post.data.pubDate)}
+              </time>
+            </article>
+          ))}
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>

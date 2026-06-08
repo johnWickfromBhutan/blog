@@ -1,0 +1,91 @@
+---
+title: 'Getting Started with Astro: The Modern Web Framework'
+description: 'A deep dive into Astro, the all-in-one web framework that ships zero JavaScript by default — and why it is perfect for content-focused sites.'
+pubDate: '2024-07-10'
+tags: ['astro', 'webdev', 'javascript', 'performance']
+heroImage: 'https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?w=1200&auto=format'
+draft: false
+author: 'Your Name'
+---
+`~~
+Astro is a web framework that has fundamentally changed how I think about building websites. After years of shipping megabytes of JavaScript to render mostly-static content, Astro's **islands architecture** feels like a breath of fresh air.
+
+## What Makes Astro Different?
+
+Astro ships **zero JavaScript by default**. Every page is server-rendered to pure HTML and CSS. Interactive components — "islands" — are hydrated independently and only when needed.
+
+This results in:
+- ⚡ Blazing-fast load times
+- 🔍 Perfect SEO out of the box
+- ♿ Better accessibility
+- 📦 Smaller bundles
+
+## Installation
+
+Getting started is simple:
+
+```bash
+npm create astro@latest
+cd my-site
+npm run dev
+```
+
+## Project Structure
+
+```text
+src/
+├── components/    # Reusable UI components
+├── layouts/       # Page wrappers
+├── pages/         # File-based routing
+└── content/       # MDX/Markdown content collections
+```
+
+## Content Collections
+
+Astro's content collections give you type-safe frontmatter:
+
+```typescript
+import { defineCollection, z } from 'astro:content';
+
+const blog = defineCollection({
+  schema: z.object({
+    title: z.string(),
+    pubDate: z.coerce.date(),
+    tags: z.array(z.string()).default([]),
+  }),
+});
+```
+
+## Islands Architecture
+
+Use `client:load` to hydrate a React component only when the page loads:
+
+```astro
+---
+import Counter from '../components/Counter.tsx';
+---
+
+<Counter client:load />
+```
+
+Other directives:
+- `client:idle` — hydrate when the browser is idle
+- `client:visible` — hydrate when the component enters the viewport
+- `client:only` — skip SSR, render only on the client
+
+## Performance Results
+
+After migrating my site from Next.js to Astro, my Lighthouse scores improved dramatically:
+
+| Metric | Before | After |
+|--------|--------|-------|
+| Performance | 78 | 99 |
+| Accessibility | 88 | 100 |
+| Best Practices | 92 | 100 |
+| SEO | 95 | 100 |
+
+## Conclusion
+
+If you're building a blog, portfolio, or any content-focused site, Astro is the best tool for the job in 2024. The DX is excellent, the performance is unmatched, and the flexibility to use your favourite UI framework as islands makes the migration path painless.
+
+Give it a try — you won't go back.

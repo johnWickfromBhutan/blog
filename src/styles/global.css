@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-bg: 255 255 255;
+    --color-text: 15 23 42;
+  }
+
+  .dark {
+    --color-bg: 15 23 42;
+    --color-text: 248 250 252;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white text-slate-900 dark:bg-slate-900 dark:text-slate-100 transition-colors duration-200;
+    font-family: Inter, system-ui, sans-serif;
+  }
+
+  pre {
+    @apply rounded-lg p-4 overflow-x-auto text-sm;
+  }
+
+  code {
+    @apply font-mono text-sm;
+  }
+
+  p code {
+    @apply bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded text-pink-600 dark:text-pink-400;
+  }
+}
+
+@layer components {
+  .prose-custom {
+    @apply prose prose-slate dark:prose-invert max-w-none;
+    @apply prose-headings:font-bold prose-headings:tracking-tight;
+    @apply prose-a:text-indigo-600 dark:prose-a:text-indigo-400;
+    @apply prose-code:text-pink-600 dark:prose-code:text-pink-400;
+    @apply prose-pre:bg-slate-900 dark:prose-pre:bg-slate-800;
+  }
+}

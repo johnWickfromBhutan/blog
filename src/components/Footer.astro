@@ -1,0 +1,31 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-slate-200 dark:border-slate-800 mt-16">
+  <div
+    class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4"
+  >
+    <p class="text-sm text-slate-500 dark:text-slate-400">
+      &copy; {year} YourName. All rights reserved.
+    </p>
+    <div class="flex items-center gap-4 text-sm text-slate-500 dark:text-slate-400">
+      <a
+        href="/rss.xml"
+        class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">RSS</a
+      >
+      <a
+        href="https://github.com/yourusername"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">GitHub</a
+      >
+      <a
+        href="https://twitter.com/yourusername"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Twitter</a
+      >
+    </div>
+  </div>
+</footer>

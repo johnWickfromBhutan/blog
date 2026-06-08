@@ -1,0 +1,122 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  url: string;
+}
+
+const { title, description, url } = Astro.props;
+
+const encodedUrl = encodeURIComponent(url);
+const encodedTitle = encodeURIComponent(title);
+const encodedText = encodeURIComponent(`${title} — ${description}`);
+
+const shareLinks = [
+  {
+    label: 'Share on X (Twitter)',
+    icon: 'twitter',
+    href: `https://twitter.com/intent/tweet?text=${encodedText}&url=${encodedUrl}`,
+  },
+  {
+    label: 'Share on LinkedIn',
+    icon: 'linkedin',
+    href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`,
+  },
+  {
+    label: 'Share on Hacker News',
+    icon: 'hn',
+    href: `https://news.ycombinator.com/submitlink?u=${encodedUrl}&t=${encodedTitle}`,
+  },
+];
+---
+
+<div class="flex flex-wrap items-center gap-3">
+  <span class="text-sm font-medium text-slate-600 dark:text-slate-400">Share:</span>
+
+  {shareLinks.map((link) => (
+    <a
+      href={link.href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={link.label}
+      class="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:border-indigo-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+    >
+      {link.icon === 'twitter' && (
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+        </svg>
+      )}
+      {link.icon === 'linkedin' && (
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+        </svg>
+      )}
+      {link.icon === 'hn' && (
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M0 24V0h24v24H0zM6.951 5.896l4.112 7.708v5.064h1.583v-4.972l4.148-7.799h-1.749l-2.457 4.875c-.372.745-.688 1.434-.688 1.434s-.297-.708-.651-1.434L8.831 5.896z" />
+        </svg>
+      )}
+      {link.label.split('Share on ')[1]}
+    </a>
+  ))}
+
+  <!-- Native Web Share API button (mobile-friendly) -->
+  <button
+    id="native-share-btn"
+    aria-label="Share via device"
+    class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:border-indigo-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+    data-title={title}
+    data-text={description}
+    data-url={url}
+  >
+    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+    </svg>
+    Share
+  </button>
+</div>
+
+<!-- Copy link button -->
+<button
+  id="copy-link-btn"
+  data-url={url}
+  class="mt-2 inline-flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+  aria-label="Copy link to clipboard"
+>
+  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+  </svg>
+  <span id="copy-link-label">Copy link</span>
+</button>
+
+<script>
+  // Native Web Share API (shows on mobile/supported browsers)
+  const nativeBtn = document.getElementById('native-share-btn') as HTMLButtonElement | null;
+  if (nativeBtn && navigator.share) {
+    nativeBtn.classList.remove('hidden');
+    nativeBtn.addEventListener('click', async () => {
+      try {
+        await navigator.share({
+          title: nativeBtn.dataset.title,
+          text: nativeBtn.dataset.text,
+          url: nativeBtn.dataset.url,
+        });
+      } catch (_) { /* user cancelled */ }
+    });
+  }
+
+  // Copy link to clipboard
+  const copyBtn = document.getElementById('copy-link-btn') as HTMLButtonElement | null;
+  const copyLabel = document.getElementById('copy-link-label');
+  copyBtn?.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(copyBtn.dataset.url ?? location.href);
+      if (copyLabel) {
+        copyLabel.textContent = '✓ Copied!';
+        setTimeout(() => { copyLabel.textContent = 'Copy link'; }, 2000);
+      }
+    } catch (_) {
+      if (copyLabel) copyLabel.textContent = 'Failed to copy';
+    }
+  });
+</script>

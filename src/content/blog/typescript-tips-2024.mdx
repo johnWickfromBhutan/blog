@@ -1,0 +1,114 @@
+---
+title: 'TypeScript Tips I Wish I Knew Earlier'
+description: 'Practical TypeScript patterns and techniques that will make your code more robust, expressive, and maintainable.'
+pubDate: '2024-07-20'
+updatedDate: '2024-07-22'
+tags: ['typescript', 'javascript', 'webdev', 'tips']
+heroImage: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1200&auto=format'
+draft: false
+author: 'Your Name'
+---
+
+TypeScript has become the default language for serious JavaScript projects. But many developers only scratch the surface. Here are the patterns that have made the biggest impact on my codebase.
+
+## 1. Use `satisfies` Instead of Type Annotations
+
+The `satisfies` operator lets you validate a value against a type while still inferring the narrowest type:
+
+```typescript
+type Config = {
+  port: number;
+  host: string;
+  options?: Record<string, unknown>;
+};
+
+// ✅ `config.port` is inferred as `3000` (number literal), not just `number`
+const config = {
+  port: 3000,
+  host: 'localhost',
+} satisfies Config;
+```
+
+## 2. Template Literal Types
+
+Build expressive string types:
+
+```typescript
+type HTTPMethod = 'GET' | 'POST' | 'PUT' | 'DELETE';
+type Endpoint = `/api/${string}`;
+type Route = `${HTTPMethod} ${Endpoint}`;
+
+const route: Route = 'GET /api/users'; // ✅
+// const bad: Route = 'PATCH /api/users'; // ❌ Type error
+```
+
+## 3. Discriminated Unions for State Machines
+
+Model loading states explicitly:
+
+```typescript
+type AsyncState<T> =
+  | { status: 'idle' }
+  | { status: 'loading' }
+  | { status: 'success'; data: T }
+  | { status: 'error'; error: Error };
+
+function render<T>(state: AsyncState<T>) {
+  switch (state.status) {
+    case 'idle':
+      return 'Start';
+    case 'loading':
+      return 'Loading...';
+    case 'success':
+      return state.data; // TypeScript knows data exists here
+    case 'error':
+      return state.error.message; // TypeScript knows error exists here
+  }
+}
+```
+
+## 4. Branded Types for Type Safety
+
+Prevent mixing up IDs of different entity types:
+
+```typescript
+type Brand<T, B> = T & { readonly __brand: B };
+
+type UserId = Brand<string, 'UserId'>;
+type PostId = Brand<string, 'PostId'>;
+
+function getUser(id: UserId) { /* ... */ }
+
+const userId = 'abc-123' as UserId;
+const postId = 'xyz-456' as PostId;
+
+getUser(userId); // ✅
+// getUser(postId); // ❌ Type error — PostId is not assignable to UserId
+```
+
+## 5. `infer` for Extracting Types
+
+Extract types from generics:
+
+```typescript
+type UnpackPromise<T> = T extends Promise<infer U> ? U : T;
+type UnpackArray<T> = T extends Array<infer U> ? U : T;
+
+type A = UnpackPromise<Promise<string>>; // string
+type B = UnpackArray<number[]>;          // number
+```
+
+## 6. `const` Assertions with `as const`
+
+Preserve literal types in objects and arrays:
+
+```typescript
+const ROLES = ['admin', 'editor', 'viewer'] as const;
+type Role = (typeof ROLES)[number]; // 'admin' | 'editor' | 'viewer'
+```
+
+## Closing Thoughts
+
+These patterns are not just academic — they solve real problems. Discriminated unions eliminate entire categories of runtime bugs. Branded types prevent silent data corruption. The TypeScript team continues to ship powerful features that enable expressive, safe code.
+
+Invest time learning the type system deeply. It pays dividends every day.
